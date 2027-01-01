@@ -43,7 +43,7 @@
   --danger: #a3341f;
   --ok: #1f6b4a;
 
-  --font: "Alexandria", system-ui, -apple-system, "Segoe UI", "Noto Kufi Arabic", sans-serif;
+  --font: system-ui, -apple-system, "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic", "Tahoma", sans-serif;
 
   --f-xs: clamp(12px, 0.72rem + 0.1vw, 13px);
   --f-sm: clamp(13.5px, 0.82rem + 0.14vw, 15px);
