@@ -5,7 +5,7 @@ import { brand, categories, products, materials, steps, faqs, catalogs, trust } 
 import { header, footer, sheets, card, icon, url, abs, BASE, ORIGIN } from "./partials.mjs";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
-const OUT = path.join(ROOT, "..", "out");
+const OUT = path.join(ROOT, "..", "docs");
 const catBySlug = Object.fromEntries(categories.map(c => [c.slug, c]));
 const catName = s => (catBySlug[s] ? catBySlug[s].name : "");
 
