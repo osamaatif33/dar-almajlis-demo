@@ -6,6 +6,7 @@ import { header, footer, sheets, card, icon, url, abs, BASE, ORIGIN } from "./pa
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, "..", "docs");
+const ASSET_V = Date.now().toString(36);
 const catBySlug = Object.fromEntries(categories.map(c => [c.slug, c]));
 const catName = s => (catBySlug[s] ? catBySlug[s].name : "");
 
@@ -38,9 +39,9 @@ function page({ title, desc, body, canonical = "", jsonld = null, active = "", b
 <meta property="og:image" content="${abs("assets/img/hero-1.webp")}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="${url("assets/fonts/alexandria-arabic-400.woff2")}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${url("assets/css/app.css")}">
+<link rel="stylesheet" href="${url("assets/css/app.css")}?v=${ASSET_V}">
 <link rel="icon" href="${url("assets/img/favicon.svg")}" type="image/svg+xml">
-<script src="${url("assets/js/app.js")}" defer></script>
+<script src="${url("assets/js/app.js")}?v=${ASSET_V}" defer></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ""}
 </head>
 <body class="${bodyClass}">
