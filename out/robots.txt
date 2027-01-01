@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://osamaatif33.github.io/dar-almajlis/sitemap.xml
