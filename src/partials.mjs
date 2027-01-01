@@ -40,7 +40,9 @@ export function icon(name, cls) {
 export const BASE = process.env.BASE || "/dar-almajlis/";
 export const ORIGIN = process.env.ORIGIN || "https://osamaatif33.github.io";
 
-export const url = (path = "") => BASE + path;
+const IMG_V = "2";
+export const url = (path = "") =>
+  BASE + path + (path.startsWith("assets/img/") && /\.(webp|jpg|png|svg)$/.test(path) ? `?v=${IMG_V}` : "");
 export const abs = (path = "") => ORIGIN + BASE + path;
 
 /* ── الترويسة ───────────────────────────────────────────── */
