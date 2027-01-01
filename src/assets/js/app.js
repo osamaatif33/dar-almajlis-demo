@@ -281,48 +281,46 @@
       if (outA) outA.textContent = ar(a) + " سم";
       if (outB) outB.textContent = ar(b) + " سم";
 
-      // مساحة الرسم: 320x240 مع هامش 24
-      var W = 320, H = 240, pad = 26;
+      // مساحة الرسم: يتحدد عرضها وارتفاعها من المقاس نفسه
+      var pad = 30, y0 = 28, x0 = pad;
       var maxLen = Math.max(a, b);
-      var scale = Math.min((W - pad * 2) / maxLen, (H - pad * 2) / maxLen);
-      var aw = a * scale, bw = b * scale;
-      var seatD = Math.min(58, Math.max(30, 90 * scale * 0.9)); // عمق الجلسة
-      var x0 = pad, y0 = pad;
+      var scale = Math.min(230 / maxLen, 170 / maxLen);
+      var aw = a * scale, bh = b * scale;
+      var seatD = Math.min(54, Math.max(26, Math.min(aw, bh) * 0.2));
       var parts = [];
 
-      // الجدران
-      parts.push('<path class="wall" d="M' + x0 + ' ' + (y0 + H - pad * 2) + ' V' + y0 + ' H' + (x0 + aw) + '"/>');
-      if (type === "l") {
-        parts.push('<path class="wall" d="M' + (x0 + aw) + ' ' + y0 + ' V' + (y0 + bw) + '"/>');
-      } else if (type === "split") {
-        parts.push('<path class="wall" d="M' + (x0 + aw) + ' ' + y0 + ' V' + (y0 + bw) + '"/>');
-      }
+      // أرضية المجلس
+      parts.push('<rect class="wall" x="' + x0 + '" y="' + y0 + '" width="' + aw + '" height="' + bh + '" rx="3"/>');
 
-      // الجلسات على الجدار الأول
+      // الجلسات على الجدار الأول (العلوي)
       var nA = Math.max(1, Math.round(a / 70));
       var segA = aw / nA;
       for (var i = 0; i < nA; i++) {
-        parts.push('<rect class="piece" x="' + (x0 + i * segA + 2) + '" y="' + (y0 + 4) + '" width="' + (segA - 4) + '" height="' + seatD + '" rx="4"/>');
+        parts.push('<rect class="piece" x="' + (x0 + i * segA + 3) + '" y="' + (y0 + 3) + '" width="' + (segA - 6) + '" height="' + seatD + '" rx="4"/>');
       }
-      // الجلسات على الجدار الثاني
+      // الجلسات على الجدار الثاني (الأيمن)
+      var nB = 0;
       if (type !== "line") {
-        var nB = Math.max(1, Math.round(b / 70));
-        var segB = bw / nB;
+        nB = Math.max(1, Math.round(b / 70));
+        var segB = bh / nB;
         for (var j = 0; j < nB; j++) {
-          parts.push('<rect class="piece piece--soft" x="' + (x0 + aw - seatD - 4) + '" y="' + (y0 + j * segB + 2) + '" width="' + seatD + '" height="' + (segB - 4) + '" rx="4"/>');
+          parts.push('<rect class="piece piece--soft" x="' + (x0 + aw - seatD - 3) + '" y="' + (y0 + j * segB + 3) + '" width="' + seatD + '" height="' + (segB - 6) + '" rx="4"/>');
         }
       }
-      // قياسات
-      parts.push('<line class="dim" x1="' + x0 + '" y1="' + (y0 + H - pad * 2 + 14) + '" x2="' + (x0 + aw) + '" y2="' + (y0 + H - pad * 2 + 14) + '"/>');
-      parts.push('<text x="' + (x0 + aw / 2) + '" y="' + (y0 + H - pad * 2 + 30) + '" text-anchor="middle">' + ar(a) + " سم</text>");
+      // قياس الجدار الأول تحت الرسم
+      var dimY = y0 + bh + 18;
+      parts.push('<line class="dim" x1="' + x0 + '" y1="' + dimY + '" x2="' + (x0 + aw) + '" y2="' + dimY + '"/>');
+      parts.push('<text x="' + (x0 + aw / 2) + '" y="' + (dimY + 18) + '" text-anchor="middle">' + ar(a) + " سم</text>");
+      // قياس الجدار الثاني على اليسار
       if (type !== "line") {
-        parts.push('<line class="dim" x1="' + (x0 + aw + 14) + '" y1="' + y0 + '" x2="' + (x0 + aw + 14) + '" y2="' + (y0 + bw) + '"/>');
-        parts.push('<text x="' + (x0 + aw + 22) + '" y="' + (y0 + bw / 2) + '" text-anchor="start">' + ar(b) + "</text>");
+        var dimX = x0 + aw + 18;
+        parts.push('<line class="dim" x1="' + dimX + '" y1="' + y0 + '" x2="' + dimX + '" y2="' + (y0 + bh) + '"/>');
+        parts.push('<text x="' + (dimX + 6) + '" y="' + (y0 + bh / 2) + '" text-anchor="start">' + ar(b) + "</text>");
       }
-      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("viewBox", "0 0 " + Math.round(x0 + aw + 68) + " " + Math.round(dimY + 32));
       svg.innerHTML = parts.join("");
 
-      var seats = nA + (type !== "line" ? Math.max(1, Math.round(b / 70)) : 0);
+      var seats = nA + nB;
       if (sum) {
         sum.innerHTML = "المساحة: <b>" + ar(Math.round(a / 100 * 10) / 10) + " × " + ar(Math.round(b / 100 * 10) / 10) + " م</b>" +
           "<span>عدد الجلسات التقديري: <b>" + ar(seats) + "</b> — يتأكد بعد القياس على الطبيعة.</span>";
