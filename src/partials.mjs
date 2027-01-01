@@ -19,6 +19,7 @@ export const ICONS = {
   download: '<path d="M12 3v9.2l3.3-3.3 1.4 1.4L12 16.4 7.3 10.3l1.4-1.4L12 12.2V3h0ZM4 18h16v2H4v-2Z"/>',
   whatsappBig: '<path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/>',
   wood: '<path d="M3 6h18v3H3V6Zm0 5h18v3H3v-3Zm0 5h18v2H3v-2Z"/>',
+  mark: '<path d="M4 21v-9.2a8 8 0 0 1 16 0V21h-2.6v-9.2a5.4 5.4 0 0 0-10.8 0V21H4Zm3.4 0v-2.2h9.2V21H7.4Z"/>',
   foam: '<path d="M4 7h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm2 3v4h12v-4H6Z"/>',
   rubber: '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm0 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>',
   fabric: '<path d="M4 4h16v2.5c-2 1-2 3.5 0 4.5v2c-2 1-2 3.5 0 4.5V20H4v-2.5c2-1 2-3.5 0-4.5v-2c2-1 2-3.5 0-4.5V4Z"/>',
@@ -75,7 +76,7 @@ export function header(active = "") {
 <header class="head">
   <div class="wrap">
     <a class="brand" href="${url()}" aria-label="${brand.name} — الصفحة الرئيسية">
-      <span class="brand__mark">${icon("wood")}</span>
+      <span class="brand__mark">${icon("mark")}</span>
       <span class="brand__text"><span class="brand__name">${brand.name}</span><span class="brand__latin">${brand.latin}</span></span>
     </a>
     <nav class="nav" aria-label="التنقل الرئيسي">${nav}</nav>
@@ -110,7 +111,7 @@ export function footer() {
   <div class="wrap">
     <div class="foot__grid">
       <div>
-        <span class="brand"><span class="brand__mark">${icon("wood")}</span><span class="brand__text"><span class="brand__name">${brand.name}</span><span class="brand__latin">${brand.latin}</span></span></span>
+        <span class="brand"><span class="brand__mark">${icon("mark")}</span><span class="brand__text"><span class="brand__name">${brand.name}</span><span class="brand__latin">${brand.latin}</span></span></span>
         <p class="foot__about">${brand.desc} نعمل داخل ورشتنا في ${brand.city}، ونفصّل على مقاس المكان والذوق.</p>
       </div>
       <div>

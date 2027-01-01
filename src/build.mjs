@@ -153,12 +153,12 @@ function plannerSection() {
   return `<section class="sec" id="planner"><div class="wrap">
     <div class="planner rv">
       <div class="wrap">
-        <div class="planner__grid">
+        <div class="planner__grid" data-planner data-wa="${brand.whatsapp}">
           <div>
             <span class="eyebrow" style="color:var(--accent-soft)">مخطط المقاسات</span>
             <h2>قِس جدارك، وشوف الشكل قبل ما تطلب</h2>
             <p class="lead">حرّك المؤشرات على طول الجدران، ونرسم لك توزيع الجلسات ونحسب عددها التقديري. تقدر تبعت النتيجة على واتساب بضغطة.</p>
-            <div class="planner__form" data-planner data-wa="${brand.whatsapp}">
+            <div class="planner__form">
               <div class="field">
                 <div class="field__top"><label for="plan-a">طول الجدار الأول</label><span class="field__val" data-out-a>٤٠٠ سم</span></div>
                 <input id="plan-a" type="range" min="200" max="700" step="10" value="400" data-plan-a>
@@ -562,7 +562,7 @@ const A = path.join(ROOT, "assets");
 fs.cpSync(A, path.join(OUT, "assets"), { recursive: true });
 
 // أيقونة
-write("assets/img/favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1e3a32"/><path d="M14 22h36v7H14zM14 32h36v7H14zM14 42h36v5H14z" fill="#f0e2c9"/></svg>`);
+write("assets/img/favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1e3a32"/><path d="M16 46V30a16 16 0 0 1 32 0v16h-6V30a10 10 0 0 0-20 0v16h-6Z" fill="#f0e2c9"/></svg>`);
 
 // robots و sitemap
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${abs("sitemap.xml")}\n`);
