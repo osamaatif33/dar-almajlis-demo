@@ -708,6 +708,10 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .topbar__row--extra { display: none; }
   .trust__grid { grid-template-columns: repeat(2, 1fr); gap: var(--s4) var(--s2); }
   .hero__title { max-width: 100%; }
+  .hero__media::after {
+    background:
+      linear-gradient(to top, rgba(12, 20, 17, 0.94) 0%, rgba(12, 20, 17, 0.86) 40%, rgba(12, 20, 17, 0.62) 68%, rgba(12, 20, 17, 0.4) 100%);
+  }
   .hero__inner { padding-block: 64px 24px; }
   .hero__bar { flex-wrap: wrap; gap: 8px; }
   .mats { grid-template-columns: 1fr 1fr; }
