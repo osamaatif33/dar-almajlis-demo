@@ -317,7 +317,7 @@
         parts.push('<line class="dim" x1="' + dimX + '" y1="' + y0 + '" x2="' + dimX + '" y2="' + (y0 + bh) + '"/>');
         parts.push('<text x="' + (dimX + 6) + '" y="' + (y0 + bh / 2) + '" text-anchor="start">' + ar(b) + "</text>");
       }
-      svg.setAttribute("viewBox", "0 0 " + Math.round(x0 + aw + 68) + " " + Math.round(dimY + 32));
+      svg.setAttribute("viewBox", "0 0 " + Math.round(x0 + aw + 92) + " " + Math.round(dimY + 32));
       svg.innerHTML = parts.join("");
 
       var seats = nA + nB;

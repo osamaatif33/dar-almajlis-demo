@@ -663,7 +663,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .info-list svg { width: 18px; height: 18px; color: var(--accent-2); flex: none; margin-block-start: 4px; }
 
 /* ── صفحة من نحن ────────────────────────────────────────── */
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding-block: var(--s8); }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
 .about__media { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .about__media img { border-radius: var(--radius); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
 .about__media img:first-child { aspect-ratio: 4 / 5; margin-block-start: 24px; }

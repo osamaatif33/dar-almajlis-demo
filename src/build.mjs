@@ -315,7 +315,12 @@ ${ctaBand()}`;
 function productPage(p) {
   const cat = catBySlug[p.cat];
   const related = products.filter(x => x.cat === p.cat && x.slug !== p.slug).slice(0, 4);
-  const specRows = Object.entries(p.spec).map(([k, v]) => `<div class="specs__row"><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  const SPEC_ORDER = ["الطراز", "الخشب", "الإسفنج", "الحشو", "المطاط", "القماش", "الخامة", "التصنيع", "التشطيب", "الضمان", "التركيب", "مثال المقاسات"];
+  const specKeys = Object.keys(p.spec).sort((a, b) => {
+    const ia = SPEC_ORDER.indexOf(a), ib = SPEC_ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  const specRows = specKeys.map(k => `<div class="specs__row"><dt>${k}</dt><dd>${p.spec[k]}</dd></div>`).join("");
   const waText = encodeURIComponent(`السلام عليكم، أبغى عرض سعر لـ: ${p.name}\n(${cat.name}) — من الموقع.`);
   const jsonld = {
     "@context": "https://schema.org",
